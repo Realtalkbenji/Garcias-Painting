@@ -50,6 +50,11 @@ function serviceLabel(service: ServiceId) {
   return serviceChoices.find((choice) => choice.id === service)?.label ?? service
 }
 
+function requestPhrase(service: ServiceId) {
+  if (service === "both") return "painting and janitorial"
+  return service
+}
+
 export function VisitForm() {
   const [request, setRequest] = useState<VisitRequest>(emptyRequest)
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -86,7 +91,7 @@ export function VisitForm() {
           </h2>
           <p className="text-muted-foreground mt-4 leading-relaxed">
             Share a name, a phone number, and whether you need paint, a clean,
-            or both. Hours are {business.hours.toLowerCase()}.
+            or both. The crew is available {business.hours}.
           </p>
           <p className="mt-6 text-sm">
             <a className="underline underline-offset-4" href={business.phoneHref}>
@@ -108,9 +113,9 @@ export function VisitForm() {
               Thanks, {submitted.name.trim()}.
             </p>
             <p className="text-muted-foreground mt-3 leading-relaxed">
-              Your {serviceLabel(submitted.service).toLowerCase()} request is
-              held on this page so you can see the form work. Nothing is
-              emailed or texted yet.
+              Your {requestPhrase(submitted.service)} request is held on this
+              page so you can see the form work. Nothing is emailed or texted
+              yet.
             </p>
             <dl className="mt-6 space-y-3 text-sm">
               <div className="flex justify-between gap-4 border-b border-border pb-3">
