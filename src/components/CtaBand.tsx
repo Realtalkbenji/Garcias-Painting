@@ -24,13 +24,13 @@ export function CtaBand({
         >
           <path
             d="M 150 -20 C 80 40 90 120 180 140 C 240 156 250 220 330 220 L 330 -20 Z"
-            fill="#3a2af8"
+            fill="oklch(0.40 0.09 258)"
           />
         </svg>
         <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
             <h2 className="font-heading text-3xl font-bold text-balance sm:text-4xl">{title}</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-white/80">{body}</p>
+            <p className="mt-3 max-w-xl leading-relaxed text-brand-foreground/80">{body}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <Link
@@ -47,7 +47,7 @@ export function CtaBand({
               href={business.phoneHref}
               className={cn(
                 buttonVariants({ variant: "ghost", size: "lg" }),
-                "h-12 rounded-full border border-white/25 px-6 text-base font-semibold text-white hover:bg-white/10 hover:text-white",
+                "h-12 rounded-full border border-white/25 px-6 text-base font-semibold text-brand-foreground hover:bg-white/10 hover:text-brand-foreground",
               )}
             >
               <Phone className="size-4" aria-hidden="true" />

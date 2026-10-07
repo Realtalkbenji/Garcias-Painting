@@ -136,7 +136,7 @@ export function HomePage() {
             </div>
             <div className="absolute -right-3 -bottom-5 rounded-3xl bg-brand px-5 py-4 text-brand-foreground shadow-xl sm:-right-6">
               <p className="font-heading text-3xl font-bold leading-none">{stats[0].value}</p>
-              <p className="mt-1 text-xs font-medium text-white/80">{stats[0].label}</p>
+              <p className="mt-1 text-xs font-medium text-brand-foreground/80">{stats[0].label}</p>
             </div>
           </div>
           <div>

@@ -56,32 +56,32 @@
 }
 
 :root {
-    /* Palette from the Cleanx Dribbble reference, mapped onto Garcia's. */
-    --brand: #2212f2;
-    --brand-deep: #1608c4;
-    --brand-soft: #e0dcfc;
-    --brand-foreground: #ffffff;
-    --gold: #f4d56a;
-    --gold-foreground: #2a2108;
+    /* Navy, gold, and soft blue-grey that sit with the hero overlay. */
+    --brand: oklch(0.34 0.085 258);
+    --brand-deep: oklch(0.26 0.07 258);
+    --brand-soft: oklch(0.95 0.015 258);
+    --brand-foreground: oklch(0.99 0.004 258);
+    --gold: oklch(0.80 0.12 85);
+    --gold-foreground: oklch(0.25 0.05 80);
 
-    --background: #f6f4ff;
-    --foreground: #141211;
-    --card: #ffffff;
-    --card-foreground: #141211;
-    --popover: #ffffff;
-    --popover-foreground: #141211;
+    --background: oklch(0.985 0.004 258);
+    --foreground: oklch(0.22 0.035 258);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.22 0.035 258);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.22 0.035 258);
     --primary: var(--brand);
     --primary-foreground: var(--brand-foreground);
-    --secondary: #ece9fb;
-    --secondary-foreground: #141211;
-    --muted: #ece9fb;
-    --muted-foreground: #394253;
-    --accent: #e0dcfc;
-    --accent-foreground: #1608c4;
+    --secondary: oklch(0.955 0.012 258);
+    --secondary-foreground: oklch(0.22 0.035 258);
+    --muted: oklch(0.955 0.012 258);
+    --muted-foreground: oklch(0.48 0.03 258);
+    --accent: oklch(0.94 0.04 85);
+    --accent-foreground: oklch(0.25 0.05 80);
     --destructive: oklch(0.55 0.19 25);
-    --border: #d8d4ee;
-    --input: #cfcadf;
-    --ring: #2212f2;
+    --border: oklch(0.90 0.012 258);
+    --input: oklch(0.88 0.014 258);
+    --ring: oklch(0.55 0.10 258);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);

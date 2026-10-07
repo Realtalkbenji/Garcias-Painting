@@ -38,22 +38,22 @@ export function QuotePage() {
 
           <aside className="space-y-5 lg:sticky lg:top-24">
             <div className="rounded-[1.75rem] bg-brand p-6 text-brand-foreground">
-              <p className="kicker text-white/80">Prefer to talk?</p>
+              <p className="kicker text-gold">Prefer to talk?</p>
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
-                  <a href={business.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:text-white">
-                    <Phone className="size-4 text-white/80" aria-hidden="true" />
+                  <a href={business.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:text-gold">
+                    <Phone className="size-4 text-gold" aria-hidden="true" />
                     {business.phoneDisplay}
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${business.email}`} className="inline-flex items-center gap-3 break-all hover:text-white">
-                    <Mail className="size-4 shrink-0 text-white/80" aria-hidden="true" />
+                  <a href={`mailto:${business.email}`} className="inline-flex items-center gap-3 break-all hover:text-gold">
+                    <Mail className="size-4 shrink-0 text-gold" aria-hidden="true" />
                     {business.email}
                   </a>
                 </li>
-                <li className="inline-flex items-start gap-3 text-white/80">
-                  <Clock className="mt-0.5 size-4 shrink-0 text-white/80" aria-hidden="true" />
+                <li className="inline-flex items-start gap-3 text-brand-foreground/80">
+                  <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   {business.hours}
                 </li>
               </ul>

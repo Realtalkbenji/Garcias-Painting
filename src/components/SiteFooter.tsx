@@ -28,11 +28,11 @@ export function SiteFooter() {
           </p>
           <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {nav.map((item) => (
-              <Link key={item.to} to={item.to} className="hover:text-white">
+              <Link key={item.to} to={item.to} className="hover:text-gold">
                 {item.label}
               </Link>
             ))}
-            <Link to={cta.primary.to} className="hover:text-white">
+            <Link to={cta.primary.to} className="hover:text-gold">
               {cta.primary.label}
             </Link>
           </nav>
@@ -40,13 +40,13 @@ export function SiteFooter() {
 
         {/* Services */}
         <div>
-          <h2 className="font-heading text-sm font-bold tracking-[0.14em] text-white/70 uppercase">
+          <h2 className="font-heading text-sm font-bold tracking-[0.14em] text-gold uppercase">
             Services
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {services.map((service) => (
               <li key={service.id}>
-                <Link to={`/services#${service.id}`} className="hover:text-white">
+                <Link to={`/services#${service.id}`} className="hover:text-gold">
                   {service.title}
                 </Link>
               </li>
@@ -56,28 +56,28 @@ export function SiteFooter() {
 
         {/* Contact */}
         <div>
-          <h2 className="font-heading text-sm font-bold tracking-[0.14em] text-white/70 uppercase">
+          <h2 className="font-heading text-sm font-bold tracking-[0.14em] text-gold uppercase">
             Contact
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
-              <a href={business.phoneHref} className="inline-flex items-start gap-3 hover:text-white">
-                <Phone className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden="true" />
+              <a href={business.phoneHref} className="inline-flex items-start gap-3 hover:text-gold">
+                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 {business.phoneDisplay}
               </a>
             </li>
             <li>
-              <a href={`mailto:${business.email}`} className="inline-flex items-start gap-3 break-all hover:text-white">
-                <Mail className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden="true" />
+              <a href={`mailto:${business.email}`} className="inline-flex items-start gap-3 break-all hover:text-gold">
+                <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 {business.email}
               </a>
             </li>
             <li className="inline-flex items-start gap-3">
-              <Clock className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden="true" />
+              <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
               {business.hours}
             </li>
             <li className="inline-flex items-start gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-white/70" aria-hidden="true" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
               Serving {business.serviceArea}
             </li>
           </ul>

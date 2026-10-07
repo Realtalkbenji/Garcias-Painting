@@ -102,15 +102,15 @@ function ServiceSection({ service, flip }: { service: Service; flip: boolean }) 
             >
               <path
                 d="M 230 -20 C 160 40 170 130 250 170 C 310 200 290 270 380 270 L 420 270 L 420 -20 Z"
-                fill="#3a2af8"
+                fill="oklch(0.40 0.09 258)"
               />
               <path
                 d="M 310 -20 C 270 40 280 110 340 140 C 380 160 390 220 420 230 L 420 -20 Z"
-                fill="#5144ff"
+                fill="oklch(0.46 0.10 258)"
                 opacity="0.7"
               />
             </svg>
-            <ServiceIcon icon={service.icon} className="relative size-20 text-white" />
+            <ServiceIcon icon={service.icon} className="relative size-20 text-gold" />
           </div>
         )}
         <Link
