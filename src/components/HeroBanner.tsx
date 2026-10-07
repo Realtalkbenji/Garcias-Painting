@@ -43,7 +43,7 @@ export function HeroBanner({ image, kicker, title, body }: HeroBannerProps) {
             <p className="kicker text-gold">{kicker}</p>
             <h1
               id="hero-title"
-              className="font-heading mt-5 max-w-[13ch] text-5xl leading-[0.96] font-bold text-balance sm:text-6xl lg:text-[4.6rem]"
+              className="font-heading mt-5 max-w-[13ch] text-5xl leading-[1.15] font-bold text-balance sm:text-6xl sm:leading-[1.12] lg:text-[4.6rem] lg:leading-[1.1]"
             >
               {title}
             </h1>
