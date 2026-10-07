@@ -118,7 +118,7 @@ export function HeroBanner({ image, kicker, title, body }: HeroBannerProps) {
               />
               <image
                 href={image.src}
-                x="120"
+                x="45"
                 y="-40"
                 width="640"
                 height="690"
