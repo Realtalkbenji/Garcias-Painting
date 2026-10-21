@@ -128,6 +128,10 @@ export const services: Service[] = [
     summary:
       "Recurring janitorial service for commercial spaces and detailed deep cleans for homes, including move-in, move-out, and post-construction.",
     icon: "sparkles",
+    image: {
+      src: "/images/cleaning.jpg",
+      alt: "A Garcia's technician wiping down a kitchen counter in a high-rise apartment",
+    },
     commercial: [
       "Nightly, weekly, or custom janitorial routes",
       "Restrooms, break rooms, and lobbies",
@@ -149,6 +153,10 @@ export const services: Service[] = [
     summary:
       "Truck-mounted hot-water extraction that pulls out embedded dirt, stains, and allergens. Carpets dry fast and look like they were just installed.",
     icon: "layers",
+    image: {
+      src: "/images/carpet-cleaning.jpg",
+      alt: "A Garcia's work van with carpet-cleaning equipment parked at a Bay Area apartment building",
+    },
     commercial: [
       "Office suites and conference rooms",
       "Hallways and high-traffic corridors",
