@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { business, propertyTypes, services, type PropertyType, type ServiceId } from "@/content"
 import {
-  buildMailto,
   serviceTitles,
   submitQuote,
   type QuoteRequest,
@@ -104,7 +103,7 @@ export function QuoteForm({ initialService, initialPropertyType }: QuoteFormProp
   }
 
   if (result && result.outcome.kind !== "error") {
-    const { sent, outcome } = result
+    const { sent } = result
     return (
       <div role="status" className="rounded-[2rem] border border-border bg-card p-6 sm:p-8">
         <CheckCircle2 className="size-10 text-brand" aria-hidden="true" />
@@ -112,23 +111,9 @@ export function QuoteForm({ initialService, initialPropertyType }: QuoteFormProp
           Thanks, {sent.name.trim().split(" ")[0]}.
         </h2>
         <p className="text-muted-foreground mt-3 leading-relaxed">
-          {outcome.kind === "sent"
-            ? `Your request is on its way to our team. We'll call ${sent.phone.trim()} to set up a visit, usually within one business day.`
-            : "Your email app should have opened with the request filled in. Hit send and we'll call you back, usually within one business day."}
+          Your request is on its way to our team. We'll call {sent.phone.trim()} to set up a visit,
+          usually within one business day.
         </p>
-        {outcome.kind === "mailto" && (
-          <p className="text-muted-foreground mt-2 text-sm">
-            Nothing opened?{" "}
-            <a className="text-brand underline underline-offset-4" href={buildMailto(sent)}>
-              Click here to open the email
-            </a>{" "}
-            or call{" "}
-            <a className="text-brand underline underline-offset-4" href={business.phoneHref}>
-              {business.phoneDisplay}
-            </a>
-            .
-          </p>
-        )}
         <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
           <div className="rounded-2xl bg-muted p-4">
             <dt className="text-muted-foreground">Property</dt>

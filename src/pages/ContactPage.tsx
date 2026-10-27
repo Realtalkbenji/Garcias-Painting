@@ -1,5 +1,6 @@
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react"
 import { Link } from "react-router-dom"
+import { ContactForm } from "@/components/ContactForm"
 import { PageIntro } from "@/components/PageIntro"
 import { SectionHeading } from "@/components/SectionHeading"
 import { buttonVariants } from "@/components/ui/button"
@@ -7,41 +8,12 @@ import { business, cta, steps } from "@/content"
 import { cn } from "cn"
 
 export function ContactPage() {
-  const channels = [
-    {
-      icon: Phone,
-      label: "Call or text",
-      value: business.phoneDisplay,
-      href: business.phoneHref,
-      note: "Fastest way to reach us during business hours.",
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      value: business.email,
-      href: `mailto:${business.email}`,
-      note: "Send photos and square footage for a faster quote.",
-    },
-    {
-      icon: Clock,
-      label: "Hours",
-      value: business.hours,
-      note: "Commercial jobs can be scheduled after hours and on weekends.",
-    },
-    {
-      icon: MapPin,
-      label: "Service area",
-      value: business.serviceArea,
-      note: "Based on the Peninsula. We travel across the Bay.",
-    },
-  ]
-
   return (
     <>
       <PageIntro
         kicker="Contact"
         title="Talk to a person, not a phone tree."
-        body="Call, email, or send a quote request. We answer during business hours and return every message within one business day."
+        body="Fill out the form and it goes straight to our inbox. We answer during business hours and return every message within one business day."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <a
@@ -67,36 +39,35 @@ export function ContactPage() {
         </div>
       </PageIntro>
 
-      <section className="container-site mt-12" aria-label="Ways to reach us">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {channels.map((channel) => {
-            const Icon = channel.icon
-            const content = (
-              <>
-                <span className="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <p className="text-muted-foreground mt-5 text-xs font-semibold tracking-[0.14em] uppercase">
-                  {channel.label}
-                </p>
-                <p className="font-heading mt-1.5 text-lg font-bold break-words">{channel.value}</p>
-                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{channel.note}</p>
-              </>
-            )
-            return channel.href ? (
-              <a
-                key={channel.label}
-                href={channel.href}
-                className="rounded-[1.75rem] border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:shadow-[0_30px_60px_-40px_oklch(0.26_0.07_258/0.6)]"
-              >
-                {content}
-              </a>
-            ) : (
-              <div key={channel.label} className="rounded-[1.75rem] border border-border bg-card p-6">
-                {content}
-              </div>
-            )
-          })}
+      <section className="container-site mt-12" aria-label="Send a message">
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
+          <ContactForm />
+
+          <aside className="space-y-5 lg:sticky lg:top-24">
+            <div className="rounded-[1.75rem] bg-brand p-6 text-brand-foreground">
+              <p className="kicker text-gold">Prefer to talk?</p>
+              <ul className="mt-4 space-y-4 text-sm">
+                <li>
+                  <a href={business.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:text-gold">
+                    <Phone className="size-4 text-gold" aria-hidden="true" />
+                    {business.phoneDisplay}
+                  </a>
+                </li>
+                <li className="inline-flex items-start gap-3 break-all">
+                  <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>{business.email}</span>
+                </li>
+                <li className="inline-flex items-start gap-3 text-brand-foreground/80">
+                  <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  {business.hours}
+                </li>
+                <li className="inline-flex items-start gap-3 text-brand-foreground/80">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  {business.serviceArea}
+                </li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -119,28 +90,6 @@ export function ContactPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="container-site mt-24">
-        <div className="grid gap-6 rounded-[2rem] bg-brand-soft p-8 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div>
-            <h2 className="font-heading text-2xl font-bold text-brand-deep sm:text-3xl">
-              Have the details ready? Skip the call.
-            </h2>
-            <p className="text-muted-foreground mt-3 leading-relaxed">
-              The quote form takes about two minutes and lands straight in our inbox. We'll call you back to schedule the visit.
-            </p>
-          </div>
-          <div className="lg:justify-self-end">
-            <Link
-              to={cta.primary.to}
-              className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base font-semibold")}
-            >
-              {cta.primary.label}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
     </>

@@ -5,11 +5,9 @@ export const business = {
   name: "Garcia's Painting & Janitorial Services",
   shortName: "Garcia's",
   tagline: "Painting & Janitorial",
-  // TODO(owner): confirm the public email address. The old site had a typo
-  // in the visible address and a placeholder behind the link.
-  email: "info@garciaspaintingandjanitorial.com",
-  phoneDisplay: "(650) 504-1128",
-  phoneHref: "tel:+16505041128",
+  email: "Office@garciaspaintingandjanitorial.com",
+  phoneDisplay: "(408) 661-2175",
+  phoneHref: "tel:+14086612175",
   hours: "Monday to Friday, 8:00 AM to 5:00 PM",
   hoursShort: "Mon–Fri, 8am–5pm",
   serviceArea: "San Francisco, the Peninsula, and the greater Bay Area",

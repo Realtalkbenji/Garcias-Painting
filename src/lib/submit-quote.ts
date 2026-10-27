@@ -12,21 +12,27 @@ export type QuoteRequest = {
   company: string
 }
 
+export type ContactRequest = {
+  name: string
+  phone: string
+  email: string
+  message: string
+  company: string
+}
+
 export type SubmitResult =
   | { kind: "sent" }
-  | { kind: "mailto" }
   | { kind: "error"; message: string }
 
 /**
- * Where quote requests go.
- *
- * Set VITE_FORM_ENDPOINT to a form backend that accepts a JSON POST and
- * forwards it to the owner's inbox (Formspree, Basin, Getform, or your own
- * function). When it is not set, the form falls back to opening the visitor's
- * email client with the request pre-filled, so submissions still reach the
- * business without any backend.
+ * Optional Formspree (or similar) endpoint. When unset, forms post through
+ * FormSubmit to the business email so visitors never open their mail app.
  */
 export const formEndpoint: string | undefined = import.meta.env.VITE_FORM_ENDPOINT
+
+function deliveryUrl() {
+  return formEndpoint ?? `https://formsubmit.co/ajax/${business.email}`
+}
 
 export function serviceTitles(ids: ServiceId[]) {
   return ids
@@ -34,61 +40,61 @@ export function serviceTitles(ids: ServiceId[]) {
     .join(", ")
 }
 
-export function buildMailto(request: QuoteRequest) {
-  const subject = `Quote request from ${request.name.trim()}`
-  const lines = [
-    `Name: ${request.name.trim()}`,
-    `Phone: ${request.phone.trim()}`,
-    `Email: ${request.email.trim() || "Not provided"}`,
-    `Property type: ${request.propertyType || "Not specified"}`,
-    `Services: ${serviceTitles(request.services) || "Not specified"}`,
-    `Location: ${request.location.trim() || "Not provided"}`,
-    "",
-    "Details:",
-    request.message.trim() || "(none)",
-  ]
-  const params = new URLSearchParams({ subject, body: lines.join("\n") })
-  return `mailto:${business.email}?${params.toString().replace(/\+/g, "%20")}`
-}
-
-export async function submitQuote(request: QuoteRequest): Promise<SubmitResult> {
-  if (request.company.trim() !== "") {
-    // Bot filled the honeypot. Pretend it worked so it stops trying.
-    return { kind: "sent" }
-  }
-
-  if (!formEndpoint) {
-    window.location.href = buildMailto(request)
-    return { kind: "mailto" }
-  }
-
+async function postForm(payload: Record<string, string>): Promise<SubmitResult> {
   try {
-    const response = await fetch(formEndpoint, {
+    const response = await fetch(deliveryUrl(), {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        name: request.name.trim(),
-        phone: request.phone.trim(),
-        email: request.email.trim(),
-        propertyType: request.propertyType,
-        services: serviceTitles(request.services),
-        location: request.location.trim(),
-        message: request.message.trim(),
-        _subject: `Quote request from ${request.name.trim()}`,
-        _replyto: request.email.trim() || undefined,
+        ...payload,
+        _captcha: "false",
+        _template: "table",
       }),
     })
     if (!response.ok) {
       return {
         kind: "error",
-        message: `The form service answered ${response.status}. Please call ${business.phoneDisplay} or email ${business.email}.`,
+        message: `The form service answered ${response.status}. Please call ${business.phoneDisplay}.`,
       }
     }
     return { kind: "sent" }
   } catch {
     return {
       kind: "error",
-      message: `We couldn't reach the form service. Please call ${business.phoneDisplay} or email ${business.email}.`,
+      message: `We couldn't send that just now. Please call ${business.phoneDisplay}.`,
     }
   }
+}
+
+export async function submitQuote(request: QuoteRequest): Promise<SubmitResult> {
+  if (request.company.trim() !== "") {
+    return { kind: "sent" }
+  }
+
+  return postForm({
+    name: request.name.trim(),
+    phone: request.phone.trim(),
+    email: request.email.trim(),
+    propertyType: request.propertyType || "Not specified",
+    services: serviceTitles(request.services) || "Not specified",
+    location: request.location.trim() || "Not provided",
+    message: request.message.trim() || "(none)",
+    _subject: `Quote request from ${request.name.trim()}`,
+    _replyto: request.email.trim(),
+  })
+}
+
+export async function submitContact(request: ContactRequest): Promise<SubmitResult> {
+  if (request.company.trim() !== "") {
+    return { kind: "sent" }
+  }
+
+  return postForm({
+    name: request.name.trim(),
+    phone: request.phone.trim(),
+    email: request.email.trim() || "Not provided",
+    message: request.message.trim(),
+    _subject: `Website message from ${request.name.trim()}`,
+    _replyto: request.email.trim(),
+  })
 }

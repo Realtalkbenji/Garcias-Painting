@@ -47,10 +47,10 @@ export function QuotePage() {
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${business.email}`} className="inline-flex items-center gap-3 break-all hover:text-gold">
-                    <Mail className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="inline-flex items-start gap-3 break-all">
+                    <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                     {business.email}
-                  </a>
+                  </span>
                 </li>
                 <li className="inline-flex items-start gap-3 text-brand-foreground/80">
                   <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
