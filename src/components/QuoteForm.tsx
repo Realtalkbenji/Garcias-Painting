@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { business, propertyTypes, services, type PropertyType, type ServiceId } from "@/content"
+import { propertyTypes, services, type PropertyType, type ServiceId } from "@/content"
 import {
   serviceTitles,
   submitQuote,
