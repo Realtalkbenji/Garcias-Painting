@@ -6,6 +6,8 @@ import { buttonVariants } from "@/components/ui/button"
 import { business } from "@/content"
 import { ContactPage } from "@/pages/ContactPage"
 import { HomePage } from "@/pages/HomePage"
+import { PortalDashboardPage } from "@/pages/PortalDashboardPage"
+import { PortalLoginPage } from "@/pages/PortalLoginPage"
 import { QuotePage } from "@/pages/QuotePage"
 import { ServicesPage } from "@/pages/ServicesPage"
 import { cn } from "cn"
@@ -15,6 +17,9 @@ const titles: Record<string, string> = {
   "/services": `Services | ${business.name}`,
   "/contact": `Contact | ${business.name}`,
   "/quote": `Get a Quote | ${business.name}`,
+  "/portal": `Portal | ${business.name}`,
+  "/login": `Portal | ${business.name}`,
+  "/portal/dashboard": `Portal | ${business.name}`,
 }
 
 function Layout() {
@@ -65,6 +70,9 @@ export default function App() {
           <Route path="services" element={<ServicesPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="quote" element={<QuotePage />} />
+          <Route path="portal" element={<PortalLoginPage />} />
+          <Route path="login" element={<PortalLoginPage />} />
+          <Route path="portal/dashboard" element={<PortalDashboardPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

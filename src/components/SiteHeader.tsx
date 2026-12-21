@@ -2,7 +2,7 @@ import { Clock, Mail, Menu, Phone, X } from "lucide-react"
 import { useState } from "react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import { buttonVariants } from "@/components/ui/button"
-import { business, cta, nav } from "@/content"
+import { business, cta, headerNav } from "@/content"
 import { cn } from "cn"
 
 export function SiteHeader() {
@@ -59,7 +59,7 @@ export function SiteHeader() {
             </Link>
 
             <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-              {nav.map((item) => (
+              {headerNav.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -119,7 +119,7 @@ export function SiteHeader() {
               aria-label="Mobile"
               className="mt-2 rounded-3xl border border-border bg-card p-2 shadow-lg md:hidden"
             >
-              {nav.map((item) => (
+              {headerNav.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}

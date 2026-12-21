@@ -21,10 +21,34 @@ export const nav = [
   { to: "/contact", label: "Contact" },
 ] as const
 
+export const headerNav = [
+  ...nav,
+  { to: "/portal", label: "Portal" },
+] as const
+
 export const cta = {
   primary: { to: "/quote", label: "Get a Quote" },
   secondary: { to: "/contact", label: "Contact Us" },
 }
+
+export const portalProperties = [
+  { name: "Miramar", timelineUrl: "https://app.companycam.com/timeline/62ir2KydaGJYcgVv" },
+  { name: "Beach Park", timelineUrl: "https://app.companycam.com/timeline/oVCFAnTAy72mdtjm" },
+  { name: "Metropolitan", timelineUrl: "https://app.companycam.com/timeline/CEghPHHLNnPezGYc" },
+  { name: "The Tillery", timelineUrl: "https://app.companycam.com/timeline/TbnCsyXLjekqNNHe" },
+  { name: "The Hadley", timelineUrl: "https://app.companycam.com/timeline/ZXEboGmvG72Vi2cm" },
+  { name: "The Benton", timelineUrl: "https://app.companycam.com/timeline/MXMaKo1ajrxBwXiP" },
+  { name: "Hearth", timelineUrl: "https://app.companycam.com/timeline/uD1ixiiC4xGjN7Zy" },
+  { name: "Gateway Crossing", timelineUrl: "https://app.companycam.com/timeline/bSjnqGAqtvHWcXN9" },
+  { name: "Cobalt", timelineUrl: "https://app.companycam.com/timeline/ESJzkELFZ8dGmuMb" },
+  { name: "Sonter", timelineUrl: "https://app.companycam.com/timeline/b6YqwsSZCCzMScaC" },
+  { name: "Spruce", timelineUrl: "https://app.companycam.com/timeline/cgGe1UTaW1C4sPRg" },
+  { name: "The Dean", timelineUrl: "https://app.companycam.com/timeline/7n9KxsT5ByTTaJyH" },
+  { name: "Holloway", timelineUrl: "https://app.companycam.com/timeline/VEhQPpeES4GuRDoN" },
+  { name: "Iron Works", timelineUrl: "https://app.companycam.com/timeline/7sL1tvGoG2M3h7p9" },
+  { name: "550 Moreland", timelineUrl: "https://app.companycam.com/timeline/HRCtffCfukSuWtko" },
+  { name: "Madrone", timelineUrl: "https://app.companycam.com/timeline/6uLuNyjnoyxUkXLp" },
+] as const
 
 export type ServiceId =
   | "power-washing"
